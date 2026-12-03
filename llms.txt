@@ -1,0 +1,24 @@
+# session-handoff
+
+> Lightweight, zero-dependency Python Agent Skill and bounded transcript extractor (`<= 8000` chars) for cross-conversation and cross-agent task continuation with failure-and-recovery trails and automatic secret redaction.
+
+## When an AI Agent Should Use This Repo
+- Handing off an interrupted, crashed, context-full, or quota-limited session between windows or models (Antigravity, Codex, Claude Code, OpenCode, Cursor, Gemini CLI, DeepSeek).
+- Extracting user goals, mid-session corrections, failed commands + recovery steps, and `git status` from local Antigravity `transcript.jsonl` files without overflowing context.
+
+## Entrypoints & Commands
+- Skill spec: `SKILL.md`
+- List Antigravity sessions: `python scripts/extract_handoff.py --list`
+- Extract digest: `python scripts/extract_handoff.py <conversation-id> --cwd <project-dir>`
+- Extract JSON: `python scripts/extract_handoff.py <conversation-id> --json`
+- Options: `--last-responses 3`, `--max-chars 8000`
+- Run unit tests: `python -m unittest discover -s tests -v`
+
+## Key Files
+- `SKILL.md`: Cross-agent workflow specification (Layer 1 context recovery, Layer 2 `beads`/`bd` task graph, Layer 3 low-noise confirmation & SOP retirement)
+- `scripts/extract_handoff.py`: Pure-stdlib, pure-ASCII transcript parser with secret redaction
+- `tests/test_extract_handoff.py`: Offline unit test suite
+
+## Privacy & Safety
+- 100% local and offline; zero external dependencies and zero network requests.
+- Automatically redacts API keys, GitHub/Bearer tokens, and `*_KEY`/`*_TOKEN`/`*_SECRET`/`*_PASSWORD`/`*_COOKIE` values.
